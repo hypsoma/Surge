@@ -7,11 +7,9 @@ Surge 配置里引用的外部规则镜像，以及自己写的模块。GitHub A
 把 Surge 配置里的源头地址换成下表里的地址，例如：
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/OpenAI.list,OpenAI,"update-interval=172800"
-DOMAIN-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksurge.list,REJECT,"update-interval=604800"
+RULE-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/OpenAI.list,OpenAI,update-interval=172800
+DOMAIN-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksurge.list,REJECT,update-interval=604800
 ```
-
-`CN_IP.list` 和 `Google_IP.list` 在源头是纯 CIDR 列表，这里已经转换成 `IP-CIDR` / `IP-CIDR6` 规则，可以直接当 `RULE-SET` 用，不需要再经过 Script-Hub。
 
 ## 模块
 
@@ -29,22 +27,21 @@ DOMAIN-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksur
 | 文件 | 规则数 | 源头 | 许可证 | 说明 |
 | --- | ---: | --- | --- | --- |
 | [adblocksurge.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksurge.list) | 241710 | [217heidai/adblockfilters](https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurge.list) | GPL-3.0 | DOMAIN-SET 去广告 |
-| [CN_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/CN_ASN.list) | 5230 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/country/CN/CN_ASN.list) | GPL-3.0 |  |
-| [CN_IP.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/CN_IP.list) | 56343 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/country/CN/CN_IP.list) | GPL-3.0 | 已从纯 CIDR 转换 |
-| [Tencent_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Tencent_ASN.list) | 6 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Tencent/Tencent_ASN.list) | GPL-3.0 |  |
-| [anthropic.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/anthropic.list) | 52 | [VPSDance/ai-proxy-rules](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list) | MIT |  |
-| [OpenAI.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/OpenAI.list) | 35 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list) | GPL-2.0 |  |
-| [Gemini.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Gemini.list) | 13 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list) | GPL-2.0 |  |
+| [anthropic.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/anthropic.list) | 45 | [VPSDance/ai-proxy-rules](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list) | MIT | 已过滤过宽的通用域名与关键词 |
+| [OpenAI.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/OpenAI.list) | 23 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list) | GPL-2.0 | 已过滤过宽的通用服务域名与 Vultr ASN |
+| [Gemini.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Gemini.list) | 12 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list) | GPL-2.0 | 已过滤过宽的 apis.google.com |
 | [Binance.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Binance.list) | 12 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Binance/Binance.list) | GPL-2.0 |  |
-| [Google_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Google_ASN.list) | 45 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_ASN.list) | GPL-3.0 |  |
-| [Google_IP.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Google_IP.list) | 7539 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_IP.list) | GPL-3.0 | 已从纯 CIDR 转换 |
-| [Twitter_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Twitter_ASN.list) | 4 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Twitter/Twitter_ASN.list) | GPL-3.0 |  |
+| [Google.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Google.list) | 703 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list) | GPL-2.0 | Google 域名与 IP 规则（域名优先，防 DNS 污染） |
+| [Twitter.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Twitter.list) | 33 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list) | GPL-2.0 | X / Twitter 域名与 IP 规则（域名优先，防 DNS 污染） |
+| [China_Domain.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/China_Domain.list) | 3689 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/China/China_Domain.list) | GPL-2.0 | DOMAIN-SET 国内常用域名直连（配合 GEOIP,CN,DIRECT） |
+| [Google_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Google_ASN.list) | 45 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_ASN.list) | GPL-3.0 | 配合 no-resolve 作纯 IP 兜底 |
+| [Twitter_ASN.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Twitter_ASN.list) | 4 | [Kwisma/ASN-List](https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Twitter/Twitter_ASN.list) | GPL-3.0 | 配合 no-resolve 作纯 IP 兜底 |
 <!-- sources:end -->
 
 ## 同步机制
 
-- 源头清单在 `sources.json`。每条写 `url` 和 `path`，`path` 必须在 `rules/` 下；可选字段有 `convert`、`license`、`note`。
-- `"convert": "cidr"` 会把纯 CIDR 列表转换成 `IP-CIDR` / `IP-CIDR6` 规则。没有 `convert` 的文件按源头原样保存。
+- 源头清单在 `sources.json`。每条写 `url` 和 `path`，`path` 必须在 `rules/` 下；可选字段有 `convert`、`exclude`、`license`、`note`。
+- `"convert": "cidr"` 会把纯 CIDR 列表转换成 `IP-CIDR` / `IP-CIDR6` 规则；`"exclude"` 会在同步时剔除指定的过宽规则行。两者都未设置的文件按源头原样保存。
 - 每天 UTC 03:30（北京时间 11:30）自动运行。推送对 `sources.json`、同步脚本或 workflow 的修改后也会立即运行。也可以在 Actions 页面手动运行。
 - 某个源头下载失败、返回网页、没有任何规则，或者规则条数比上次少一半以上时，保留旧文件不覆盖，这次运行会标记为失败，GitHub 会发邮件通知。确认源头确实大幅删减后，可以手动运行并勾选 `force`。
 - 从 `sources.json` 删掉的条目，对应文件会在下次同步时从 `rules/` 删除。

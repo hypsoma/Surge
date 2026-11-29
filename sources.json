@@ -6,36 +6,48 @@
     "note": "DOMAIN-SET 去广告"
   },
   {
-    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/country/CN/CN_ASN.list",
-    "path": "rules/CN_ASN.list",
-    "license": "GPL-3.0"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/country/CN/CN_IP.list",
-    "path": "rules/CN_IP.list",
-    "convert": "cidr",
-    "license": "GPL-3.0",
-    "note": "已从纯 CIDR 转换"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Tencent/Tencent_ASN.list",
-    "path": "rules/Tencent_ASN.list",
-    "license": "GPL-3.0"
-  },
-  {
     "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list",
     "path": "rules/anthropic.list",
-    "license": "MIT"
+    "license": "MIT",
+    "exclude": [
+      "DOMAIN,storage.googleapis.com",
+      "DOMAIN-KEYWORD,datadog",
+      "DOMAIN-KEYWORD,sentry",
+      "DOMAIN-KEYWORD,sift",
+      "DOMAIN-SUFFIX,intercom.io",
+      "DOMAIN-SUFFIX,intercomcdn.com",
+      "DOMAIN-SUFFIX,sentry.io"
+    ],
+    "note": "已过滤过宽的通用域名与关键词"
   },
   {
     "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list",
     "path": "rules/OpenAI.list",
-    "license": "GPL-2.0"
+    "license": "GPL-2.0",
+    "exclude": [
+      "DOMAIN,browser-intake-datadoghq.com",
+      "DOMAIN,static.cloudflareinsights.com",
+      "DOMAIN-SUFFIX,algolia.net",
+      "DOMAIN-SUFFIX,auth0.com",
+      "DOMAIN-SUFFIX,identrust.com",
+      "DOMAIN-SUFFIX,intercom.io",
+      "DOMAIN-SUFFIX,intercomcdn.com",
+      "DOMAIN-SUFFIX,launchdarkly.com",
+      "DOMAIN-SUFFIX,segment.io",
+      "DOMAIN-SUFFIX,sentry.io",
+      "DOMAIN-SUFFIX,stripe.com",
+      "IP-ASN,20473,no-resolve"
+    ],
+    "note": "已过滤过宽的通用服务域名与 Vultr ASN"
   },
   {
     "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list",
     "path": "rules/Gemini.list",
-    "license": "GPL-2.0"
+    "license": "GPL-2.0",
+    "exclude": [
+      "DOMAIN-SUFFIX,apis.google.com"
+    ],
+    "note": "已过滤过宽的 apis.google.com"
   },
   {
     "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Binance/Binance.list",
@@ -43,20 +55,33 @@
     "license": "GPL-2.0"
   },
   {
-    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_ASN.list",
-    "path": "rules/Google_ASN.list",
-    "license": "GPL-3.0"
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list",
+    "path": "rules/Google.list",
+    "license": "GPL-2.0",
+    "note": "Google 域名与 IP 规则（域名优先，防 DNS 污染）"
   },
   {
-    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_IP.list",
-    "path": "rules/Google_IP.list",
-    "convert": "cidr",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list",
+    "path": "rules/Twitter.list",
+    "license": "GPL-2.0",
+    "note": "X / Twitter 域名与 IP 规则（域名优先，防 DNS 污染）"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/China/China_Domain.list",
+    "path": "rules/China_Domain.list",
+    "license": "GPL-2.0",
+    "note": "DOMAIN-SET 国内常用域名直连（配合 GEOIP,CN,DIRECT）"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Google/Google_ASN.list",
+    "path": "rules/Google_ASN.list",
     "license": "GPL-3.0",
-    "note": "已从纯 CIDR 转换"
+    "note": "配合 no-resolve 作纯 IP 兜底"
   },
   {
     "url": "https://raw.githubusercontent.com/Kwisma/ASN-List/main/data/Twitter/Twitter_ASN.list",
     "path": "rules/Twitter_ASN.list",
-    "license": "GPL-3.0"
+    "license": "GPL-3.0",
+    "note": "配合 no-resolve 作纯 IP 兜底"
   }
 ]

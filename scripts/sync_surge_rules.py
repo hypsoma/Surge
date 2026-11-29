@@ -40,6 +40,7 @@ class Source:
     url: str
     path: str
     convert: str | None = None
+    exclude: tuple[str, ...] = ()
     license: str | None = None
     note: str | None = None
 
@@ -77,11 +78,20 @@ def load_sources(manifest: Path) -> list[Source]:
         convert = item.get("convert")
         if convert is not None and convert not in CONVERTERS:
             raise ValueError(f"entry {index}: unknown convert {convert!r}")
+        raw_exclude = item.get("exclude")
+        exclude: tuple[str, ...] = ()
+        if raw_exclude is not None:
+            if not isinstance(raw_exclude, list) or not all(
+                isinstance(entry, str) and entry.strip() for entry in raw_exclude
+            ):
+                raise ValueError(f"entry {index}: exclude must be a list of non-empty strings")
+            exclude = tuple(entry.strip() for entry in raw_exclude)
         sources.append(
             Source(
                 url=url,
                 path=target.as_posix(),
                 convert=convert,
+                exclude=exclude,
                 license=item.get("license"),
                 note=item.get("note"),
             )
@@ -144,6 +154,20 @@ def convert_cidr(text: str, source: Source) -> tuple[str, int]:
 CONVERTERS = {"cidr": convert_cidr}
 
 
+def apply_exclude(text: str, excludes: tuple[str, ...]) -> tuple[str, int]:
+    """Remove exact matching rule lines (case-insensitive) while preserving comments."""
+    blocked = {entry.strip().lower() for entry in excludes}
+    kept: list[str] = []
+    removed = 0
+    for raw_line in text.splitlines():
+        stripped = raw_line.strip()
+        if stripped and not stripped.startswith(("#", "//", ";")) and stripped.lower() in blocked:
+            removed += 1
+            continue
+        kept.append(raw_line)
+    return "\n".join(kept) + "\n", removed
+
+
 # ---------- validation ----------
 
 
@@ -183,13 +207,17 @@ def sync_one(source: Source, timeout: int, force: bool) -> tuple[bytes, int, lis
         raise SourceError(f"upstream file is not UTF-8 text: {exc}") from exc
 
     warnings: list[str] = []
+    modified = False
     if source.convert:
         text, invalid = CONVERTERS[source.convert](text, source)
         if invalid:
             warnings.append(f"skipped {invalid} invalid line(s) during conversion")
-        content = text.encode("utf-8")
-    else:
-        content = raw  # keep upstream bytes untouched
+        modified = True
+    if source.exclude:
+        text, removed = apply_exclude(text, source.exclude)
+        if removed:
+            modified = True
+    content = text.encode("utf-8") if modified else raw  # keep upstream bytes untouched when unmodified
 
     target = REPO_ROOT / source.path
     old_text = target.read_text(encoding="utf-8", errors="replace") if target.exists() else None
