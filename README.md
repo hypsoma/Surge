@@ -27,7 +27,7 @@ DOMAIN-SET,https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksur
 | 文件 | 规则数 | 源头 | 许可证 | 说明 |
 | --- | ---: | --- | --- | --- |
 | [adblocksurge.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/adblocksurge.list) | 241710 | [217heidai/adblockfilters](https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurge.list) | GPL-3.0 | DOMAIN-SET 去广告 |
-| [anthropic.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/anthropic.list) | 45 | [VPSDance/ai-proxy-rules](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list) | MIT | 已过滤过宽的通用域名与关键词 |
+| [anthropic.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/anthropic.list) | 44 | [VPSDance/ai-proxy-rules](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list) | MIT | 已过滤过宽的通用域名与关键词 |
 | [OpenAI.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/OpenAI.list) | 23 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list) | GPL-2.0 | 已过滤过宽的通用服务域名与 Vultr ASN |
 | [Gemini.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Gemini.list) | 12 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list) | GPL-2.0 | 已过滤过宽的 apis.google.com |
 | [Binance.list](https://raw.githubusercontent.com/hypsoma/Surge/main/rules/Binance.list) | 12 | [blackmatrix7/ios_rule_script](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Binance/Binance.list) | GPL-2.0 |  |
